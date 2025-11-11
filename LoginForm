@@ -1,0 +1,101 @@
+package loginform;
+
+
+import javax.swing.*;
+
+import java.awt.Container;
+
+
+import java.awt.*;
+import java.awt.event.*;
+
+@SuppressWarnings({ "serial", "hiding" })
+public class LoginForm<Container> extends JFrame implements ActionListener {
+
+    private java.awt.Container container;
+    private JLabel userLabel, passLabel, messageLabel;
+    private JTextField userText;
+    private JPasswordField passText;
+    private JButton loginButton, resetButton;
+
+    // Constructor
+    public LoginForm() {
+        setTitle("Login Form");
+        setBounds(500, 200, 350, 220);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setResizable(false);
+
+        container = getContentPane();
+        container.setLayout(null);
+
+        // Username label and field
+        userLabel = new JLabel("username:");
+        userLabel.setBounds(30, 30, 80, 25);
+        container.add(userLabel);
+
+        userText = new JTextField();
+        userText.setBounds(120, 30, 150, 25);
+        container.add(userText);
+
+        // Password label and field
+        passLabel = new JLabel("password:");
+        passLabel.setBounds(30, 70, 80, 25);
+        container.add(passLabel);
+
+        passText = new JPasswordField();
+        passText.setBounds(120, 70, 150, 25);
+        passText.setEchoChar('*'); // Mask password
+        container.add(passText);
+
+        // Buttons
+        loginButton = new JButton("Login");
+        loginButton.setBounds(40, 110, 100, 25);
+        loginButton.addActionListener(this);
+        container.add(loginButton);
+
+        resetButton = new JButton("Reset");
+        resetButton.setBounds(160, 110, 100, 25);
+        resetButton.addActionListener(this);
+        container.add(resetButton);
+
+        // Message label
+        messageLabel = new JLabel("");
+        messageLabel.setBounds(30, 150, 250, 25);
+        messageLabel.setForeground(Color.RED);
+        container.add(messageLabel);
+    }
+
+    // Button click handling
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == loginButton) {
+            String user = userText.getText();
+            String pass = new String(passText.getPassword());
+
+            if (user.equals("admin") && pass.equals("1234")) {
+                messageLabel.setForeground(Color.GREEN);
+                messageLabel.setText("Login Successful!");
+            } else {
+                messageLabel.setForeground(Color.RED);
+                messageLabel.setText("Invalid Username or Password!");
+            }
+        } else if (e.getSource() == resetButton) {
+            userText.setText("");
+            passText.setText("");
+            messageLabel.setText("");
+        }
+    }
+}
+package loginform;
+
+public class MainApp {
+	    public static void main(String[] args) {
+	        @SuppressWarnings("rawtypes")
+			LoginForm form = new LoginForm();
+	        form.setVisible(true);
+	    }
+	}
+
+
+
+
